@@ -1,0 +1,28 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 记忆库数据 —— 绝不入库
+memory.json
+memory.json.tmp
+meta.json
+trace.jsonl
+*.jsonl
+
+# 备份与临时文件
+*.bak-*
+*.bak
+*.tmp
+*.log
+dist/
+coverage/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 本地私有 profile 配置（含绝对路径）
+cordis.local.yml

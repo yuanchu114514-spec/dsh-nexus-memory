@@ -1,0 +1,29 @@
+# dsh-nexus-memory bundle patch — 插入 web 组合的插件行
+# 配置分层：此处为默认值；可在 profile 的 cordis.patch.yml 里按 id 覆盖单项。
+#
+# ⚠️ 下面 dataDir / notebookPath 是本机实际路径，clone 后请改成你自己的。
+#    不写 dataDir 时插件回退到 ~/.dsh/storages/nexus-memory（不写 notebookPath 则跳过导入）。
+#
+# v0.3.0 可选键：
+#   agentId: default        # 本会话的写入身份（多智能体隔离；换成你自己的名字）
+#   searchMode: hybrid      # hybrid | keyword | vector
+#   promoteEnabled: true    # 层级晋升降级开关
+- insert:
+    - id: nexus-memory
+      name: dsh-nexus-memory
+      config:
+        enabled: true
+        # 记忆库数据目录（JSONL 存储 + 追溯日志）
+        dataDir: 'C:/Users/31767/安绪_Nexus/记忆/nexus-memory'
+        # 安绪的小本本（启动时一次性导入 AUTO-MEMORY 与结构化章节）
+        notebookPath: 'C:/Users/31767/.dsh/.agent-presets/anxu/memory/安绪的小本本.md'
+        # 各功能开关（默认全开）
+        extractEnabled: true
+        injectEnabled: true
+        forgetEnabled: true
+        ragCleanEnabled: true
+        # v0.1.2：提取的新记忆自动写回小本本 AUTO-MEMORY 段（带去重）
+        notebookWriteback: true
+        # 注入预算（字符）：检索式注入的硬上限，超出的相关记忆只列目录提示
+        injectBudgetChars: 2400
+        topK: 6

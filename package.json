@@ -1,0 +1,44 @@
+{
+  "name": "dsh-nexus-memory",
+  "version": "0.3.0",
+  "description": "DeepSeek Harness 的分层记忆插件：L1/L2/L3 分层存储 + 多智能体命名空间 + 三路混合检索 + 分层的遗忘算法。检索式注入替代全量注入，单轮注入成本与库规模无关。零 npm 依赖，纯 JS。",
+  "type": "module",
+  "main": "./plugin.js",
+  "exports": {
+    ".": "./plugin.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "plugin.js",
+    "lib/",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "docs/"
+  ],
+  "scripts": {
+    "test": "node test/v030.mjs",
+    "bench": "node bench/run.mjs",
+    "check": "node --check plugin.js"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "agent-memory",
+    "layered-memory",
+    "rag",
+    "retrieval",
+    "multi-agent"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
